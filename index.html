@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e1116" id="meta-theme">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>درسینو</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=20261218.07">
+</head>
+<body>
+<div id="intro"></div>
+<div id="toasts"></div>
+<div class="app" id="app" data-phase="focus">
+
+  <!-- امروز -->
+  <section class="view on" id="v-home">
+    <header class="ph">
+      <div class="hello"><small id="hello-s"></small><b id="hello-n"></b></div>
+      <div class="hbtns">
+        <button class="ib" id="amb-btn" aria-label="صدای محیط"><i data-i="headphones" data-s="19"></i><span id="amb-t"></span></button>
+        <button class="ib" id="room-open" aria-label="اتاق تمرکز"><i data-i="expand" data-s="19"></i></button>
+      </div>
+    </header>
+    <div class="chips" id="chips"></div>
+    <div class="phases" id="phases">
+      <button data-p="focus" class="on">تمرکز</button>
+      <button data-p="short">استراحت کوتاه</button>
+      <button data-p="long">استراحت بلند</button>
+      <button data-p="free">آزاد</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="ring-wrap">
+      <svg class="r" viewBox="0 0 300 300">
+        <circle class="track" cx="150" cy="150" r="141" stroke-width="5"/>
+        <circle class="arc out" id="arc-out" cx="150" cy="150" r="141" stroke-width="5"/>
+        <circle class="track" cx="150" cy="150" r="122" stroke-width="11"/>
+        <circle class="arc in" id="arc-in" cx="150" cy="150" r="122" stroke-width="11"/>
+      </svg>
+      <div class="center">
+        <div id="plant"></div>
+        <div class="t" id="clock">25:00</div>
+        <div class="l" id="clock-l"></div>
+        <div class="g" id="goal-l"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="subjects" id="subj-pick"></div>
+    <div class="ctrl">
+      <button class="cb hide" id="b-reset"><span class="ic"><i data-i="reset" data-s="22"></i></span>ریست</button>
+      <button class="cb main" id="b-main"><span class="ic" id="ic-main"></span><span id="t-main">شروع</span></button>
+      <button class="cb hide" id="b-stop"><span class="ic"><i data-i="check" data-s="22"></i></span><span id="t-stop">ثبت</span></button>
+    </div>
+    <div id="home-more"></div>
+    <div class="quote" id="quote"></div>
+  </section>
+
+  <!-- برنامه -->
+  <section class="view" id="v-plan">
+    <header class="ph"><div class="hello"><small>برنامه‌ریزی</small><b>برنامه</b></div><div class="hbtns" id="plan-act"></div></header>
+    <div class="seg" id="plan-seg"><button data-t="week" class="on">هفته</button><button data-t="tasks">کارها</button><button data-t="exams">امتحان‌ها</button></div>
+    <div id="plan-body"></div>
+  </section>
+
+  <!-- یادگیری -->
+  <section class="view" id="v-learn">
+    <header class="ph"><div class="hello"><small>مرور و آزمون</small><b>یادگیری</b></div><div class="hbtns" id="learn-act"></div></header>
+    <div class="seg" id="learn-seg"><button data-t="cards" class="on">مرور</button><button data-t="tests">آزمون‌ها</button><button data-t="sheets">پاسخ‌برگ</button><button data-t="notes">نکته‌نامه</button></div>
+    <div id="learn-body"></div>
+  </section>
+
+  <!-- پیشرفت -->
+  <section class="view" id="v-prog">
+    <header class="ph"><div class="hello"><small>مسیر تو</small><b>پیشرفت</b></div><div class="hbtns" id="prog-act"></div></header>
+    <div class="seg" id="prog-seg"><button data-t="stats" class="on">آمار</button><button data-t="garden">باغ</button><button data-t="missions">ماموریت‌ها</button><button data-t="rewards">جایزه‌ها</button><button data-t="hist">سوابق</button></div>
+    <div id="prog-body"></div>
+  </section>
+
+  <!-- من -->
+  <section class="view" id="v-set">
+    <header class="ph"><div class="hello"><small>شخصی‌سازی</small><b>تنظیمات</b></div></header>
+    <div id="set-body"></div>
+  </section>
+</div>
+
+<nav id="nav">
+  <button data-v="home" class="on"><span class="nb"><i data-i="timer" data-s="22"></i></span>امروز</button>
+  <button data-v="plan"><span class="nb"><i data-i="calendar" data-s="22"></i></span>برنامه</button>
+  <button data-v="learn"><span class="nb"><i data-i="cards" data-s="22"></i><b class="dotb" id="learn-dot"></b></span>یادگیری</button>
+  <button data-v="prog"><span class="nb"><i data-i="chart" data-s="22"></i><b class="dotb" id="prog-dot"></b></span>پیشرفت</button>
+  <button data-v="set"><span class="nb"><i data-i="user" data-s="22"></i></span>من</button>
+</nav>
+
+<!-- اتاق تمرکز -->
+<div id="room" aria-hidden="true">
+  <div class="rtop">
+    <button class="ib" id="r-close" aria-label="خروج از اتاق تمرکز"><i data-i="x" data-s="20"></i></button>
+    <div class="grp">
+      <button class="ib" id="r-scene" aria-label="فضای اتاق"><i data-i="moon" data-s="19"></i><span id="r-scene-t"></span></button>
+      <button class="ib" id="r-amb" aria-label="صدای محیط"><i data-i="headphones" data-s="19"></i><span id="r-amb-t"></span></button>
+    </div>
+  </div>
+  <div class="rsub" id="r-phase"></div>
+  <div id="r-subj"></div>
+  <div class="rsub" id="r-task"></div>
+  <div class="rstage">
+    <svg class="rr" viewBox="0 0 300 300"><circle class="track" cx="150" cy="150" r="141" stroke-width="5"/><circle class="arc in" id="r-arc" cx="150" cy="150" r="141" stroke-width="5"/></svg>
+    <div id="r-plant"></div>
+    <div class="breath" id="r-breath"></div>
+  </div>
+  <div id="r-clock">25:00</div>
+  <div id="r-stage"></div>
+  <div class="rstat" id="r-stat"></div>
+  <div class="rtasks" id="r-tasks"></div>
+  <div class="rctl">
+    <button class="cb hide" id="r-reset"><span class="ic"><i data-i="reset" data-s="20"></i></span>ریست</button>
+    <button class="cb main" id="r-main"><span class="ic" id="r-ic"></span><span id="r-tm">شروع</span></button>
+    <button class="cb hide" id="r-stop"><span class="ic"><i data-i="check" data-s="20"></i></span><span id="r-ts">ثبت</span></button>
+  </div>
+</div>
+
+<!-- مرور فلش‌کارت -->
+<div id="review" aria-hidden="true"></div>
+
+<div id="sheet"><div class="bd" id="sheet-bd"></div><div class="panel"><div class="grab"></div><div id="sheet-body"></div></div></div>
+
+<script>(function(){var B='20261218.07',s=document.createElement('script');try{var id=localStorage.getItem('ota:id')||'',js=localStorage.getItem('ota:js'),f=+localStorage.getItem('ota:fail')||0;if(js&&id>B&&window.Capacitor){if(f<2){localStorage.setItem('ota:fail',String(f+1));var css=localStorage.getItem('ota:css');if(css){var l=document.querySelector('link[href^="app.css"]');if(l)l.remove();var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}s.text=js}else{localStorage.setItem('ota:bad',id);localStorage.removeItem('ota:js');localStorage.removeItem('ota:css');localStorage.removeItem('ota:id');localStorage.setItem('ota:fail','0');s.src='app.js?v='+B}}else{if(id&&id<=B){localStorage.removeItem('ota:js');localStorage.removeItem('ota:css');localStorage.removeItem('ota:id')}s.src='app.js?v='+B}}catch(e){s.src='app.js?v='+B}document.body.appendChild(s)})();</script>
+</body>
+</html>
